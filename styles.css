@@ -1,0 +1,303 @@
+
+/* METEO 473 - Group 7 */
+/* Extreme Heat Index Website */
+
+
+/* 1. General website colors and fonts */
+
+:root {
+    font-family: system-ui, Arial, sans-serif;
+    color: #173342;
+    background: #f1f5f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.65;
+}
+
+.wrap {
+    max-width: 1100px;
+    padding: 0 1.5rem;
+    margin: 0 auto;
+}
+
+
+/* 2. Header and navigation */
+
+header {
+    background: #041e42;
+    color: white;
+    padding: 1.5rem 0;
+    border-bottom: 5px solid #d97706;
+}
+
+header .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+nav a {
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* 3. Main content and sections */
+
+main.wrap {
+    padding-block: 2rem;
+}
+
+section {
+    background: white;
+    padding: 2rem;
+    margin-bottom: 1.8rem;
+    border: 1px solid #d5dee8;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    color: #041e42;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    margin-top: 0.5rem;
+}
+
+h2 {
+    color: #041e42;
+    font-size: 1.6rem;
+    border-bottom: 2px solid #d5dee8;
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    color: #17466e;
+    font-size: 1.2rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+li {
+    margin-bottom: 0.7rem;
+}
+
+
+/* 4. Interactive forecast viewer */
+
+.viewer {
+    background: #f8fafc;
+    border: 1px solid #b6cdd7;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+#hour-label {
+    color: #041e42;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-top: 0;
+}
+
+.viewer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.viewer figure {
+    margin: 0;
+}
+
+figcaption {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: #475569;
+    text-align: center;
+}
+
+
+/* 5. Forecast navigation controls */
+
+.controls {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.controls > div {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.controls label {
+    font-weight: 600;
+    text-align: center;
+}
+
+.controls input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    accent-color: #041e42;
+    cursor: pointer;
+}
+
+button {
+    background: #041e42;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.3rem;
+    border-radius: 8px;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #17466e;
+}
+
+button:disabled {
+    background: #d5dee8;
+    color: #475569;
+    cursor: default;
+}
+
+
+/* 6. Historical forecast warning */
+
+.warning {
+    padding: 1rem 1.2rem;
+    background: #fff3e0;
+    color: #78350f;
+    border-left: 5px solid #b45309;
+    border-radius: 6px;
+}
+
+.note {
+    color: #17466e;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.error {
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 1rem;
+    border-radius: 6px;
+}
+
+
+/* 7. Footer */
+
+footer {
+    background: #041e42;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+}
+
+
+/* 8. Accessibility */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #b45309;
+    outline-offset: 4px;
+}
+
+header a:focus-visible {
+    outline-color: #fbbf24;
+}
+
+.skip-link {
+    position: absolute;
+    left: -10000px;
+}
+
+.skip-link:focus {
+    left: 0;
+    top: 0;
+    background: white;
+    color: #041e42;
+    padding: 1rem;
+    z-index: 10;
+}
+
+
+/* 9. Mobile and smaller screen layout */
+
+@media (max-width: 640px) {
+
+    .wrap {
+        padding: 0 0.75rem;
+    }
+
+    header .wrap {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 0.8rem;
+    }
+
+    section {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    .viewer {
+        padding: 0.75rem;
+    }
+
+    .controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .controls > div {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    button {
+        width: 100%;
+    }
+}
