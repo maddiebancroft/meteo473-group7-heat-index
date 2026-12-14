@@ -19,13 +19,13 @@ const cases = {
     high: {
         name: "High-End Heat Case",
         initialization: "2025-07-29T00:00:00Z",
-        folder: "high/"
+        folder: "high/high/"
     },
 
     low: {
         name: "Low-End Heat Case",
         initialization: "2025-08-01T00:00:00Z",
-        folder: "low/"
+        folder: "low/low/"
     }
 
 };
