@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,239 +10,295 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header><div class="wrap"><strong>METEO 473 · GROUP PROJECT</strong><nav aria-label="Site navigation"><a href="#results">Results</a><a href="#about">About</a></nav></div></header>
+
+  <header>
+    <div class="wrap">
+      <strong>METEO 473 · GROUP PROJECT</strong>
+      <nav aria-label="Site navigation">
+        <a href="#results">Results</a>
+        <a href="#about">About</a>
+        <a href="#methods">Methods</a>
+      </nav>
+    </div>
+  </header>
+
   <main class="wrap" id="main">
-    <section><p class="note">meteo 473 group 7</p><h1>Extreme Heat Index</h1>
-      <p> Our intended audience is outdoor workers, outdoor commuters, school athletic programs, event organizers, and anyone exposed to extreme heat in the Northeast and Mid-Atlantic regions. Our index relies on forecast model data, which can differ from actual observed conditions. Our index answers when and where outdoor heat conditions may pose a threat to people. It combines air temperature, dew point, wind speed, and solar radiation to provide a single score that represents the potential severity of outdoor heat stress. Important informationinclude that we use NOAA Global Forecast System (GFS), initialized June 24, 2025, at 00 UTC. Forecast hours range from F006 to F240 in six-hour increments, covering June 24 through July 4, 2025. This is a historical case, not a live forecast. It doesn't account for localized differences between shaded areas and areas in direct sunlight or individual sensitivity to heat. Additionally, our index has only been tested on a limited number of cases and should not replace official heat advisories.</p>
+
+    <section>
+      <p class="note">meteo 473 group 7</p>
+      <h1>Extreme Heat Index</h1>
+
+      <p>
+        Our intended audience is outdoor workers, outdoor commuters,
+        school athletic programs, event organizers, and anyone exposed
+        to extreme heat in the Northeast and Mid-Atlantic regions.
+        Our index relies on forecast model data, which can differ from
+        actual observed conditions. Our index answers when and where
+        outdoor heat conditions may pose a threat to people.
+        It combines air temperature, dew point, wind speed, and solar
+        radiation to provide a single score that represents the
+        potential severity of outdoor heat stress. Our primary case
+        uses the NOAA Global Forecast System (GFS), initialized
+        June 24, 2025, at 00 UTC. Forecast hours range from F006
+        to F240 in six-hour increments, covering June 24 through
+        July 4, 2025. This is a historical case, not a live forecast.
+        It doesn't account for localized differences between shaded
+        areas and areas in direct sunlight or individual sensitivity
+        to heat. Additionally, our index has only been tested on a
+        limited number of cases and should not replace official
+        heat advisories.
+      </p>
+
       <p class="warning">
-  <strong>Historical forecasts:</strong>
-  This website displays three historical GFS forecast cases.
-  These are not live weather forecasts and should not replace
-  official National Weather Service heat advisories.
-</p>
+        <strong>Historical forecasts:</strong>
+        This website displays three historical GFS forecast cases.
+        These are not live weather forecasts and should not replace
+        official National Weather Service heat advisories.
+      </p>
     </section>
-    <section id="results" aria-labelledby="results-title"><h2 id="results-title">Threat-index images</h2>
-      <div class="viewer"><div class="case-selector">
 
-  <label for="case-select">
-    Select a historical forecast case:
-  </label>
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Threat-index images</h2>
 
-  <select id="case-select">
+      <div class="viewer">
+        <div class="case-selector">
 
-    <option value="primary">
-      Primary Heat Wave — June 24, 2025
-    </option>
+          <label for="case-select">
+            Select a historical forecast case:
+          </label>
 
-    <option value="high">
-      High-End Case — July 29, 2025
-    </option>
+          <select id="case-select">
+            <option value="primary">
+              Primary Heat Wave — June 24, 2025
+            </option>
 
-    <option value="low">
-      Low-End Case — August 1, 2025
-    </option>
+            <option value="high">
+              High-End Case — July 29, 2025
+            </option>
 
-  </select>
+            <option value="low">
+              Low-End Case — August 1, 2025
+            </option>
+          </select>
 
-</div><h3 id="hour-label" aria-live="polite">Forecast hour F006</h3>
-       <figure>
+        </div>
 
-  <img id="plot"
-       src="images/threat_006.png"
-       alt="Historical Extreme Heat Index map showing
-       outdoor heat threat across the Northeast and
-       Mid-Atlantic at forecast hour F006.">
+        <h3 id="hour-label" aria-live="polite">
+          Forecast hour F006
+        </h3>
 
-  <figcaption id="plot-caption">
-    Historical GFS forecast initialized June 24, 2025,
-    at 00 UTC. Valid June 24, 2025, at 06 UTC.
-  </figcaption>
+        <figure>
+          <img id="plot"
+               src="threat_006.png"
+               alt="Historical Extreme Heat Index map showing
+               outdoor heat threat across the Northeast and
+               Mid-Atlantic at forecast hour F006.">
 
-</figure>
-        <p class="error" id="load-error" role="alert" hidden>The image is missing. Check its filename and location.</p>
-        <div class="controls"><button id="prev" type="button">Previous</button>
-          <div><label for="lead-slider">Forecast hour</label><input id="lead-slider" type="range" min="0" max="39" value="0" step="1"></div>
-          <button id="next" type="button">Next</button></div>
+          <figcaption id="plot-caption">
+            Historical GFS forecast initialized June 24, 2025,
+            at 00 UTC. Valid June 24, 2025, at 06 UTC.
+          </figcaption>
+        </figure>
+
+        <p class="error" id="load-error" role="alert" hidden>
+          The image is missing. Check its filename and location.
+        </p>
+
+        <div class="controls">
+          <button id="prev" type="button">Previous</button>
+
+          <div>
+            <label for="lead-slider">Forecast hour</label>
+            <input id="lead-slider" type="range"
+                   min="0" max="39" value="0" step="1">
+          </div>
+
+          <button id="next" type="button">Next</button>
+        </div>
       </div>
     </section>
-<section id="about" aria-labelledby="about-title">
-  <h2 id="about-title">About</h2>
 
-  <p>
-    The Extreme Heat Index was developed by Samantha Hautzinger
-    and Maddie Bancroft as part of their METEO 473 group project.
-    The goal of this project is to communicate potential outdoor
-    heat threats through an accessible and interactive website.
-  </p>
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
 
-  <p>
-    Both group members contributed to selecting the weather
-    variables, weights, and thresholds used in the index.
-    The index was evaluated using historical GFS forecasts
-    and observations from Philadelphia International Airport.
-  </p>
+      <p>
+        The Extreme Heat Index was developed by Samantha Hautzinger
+        and Maddie Bancroft as part of their METEO 473 group project.
+        The goal of this project is to communicate potential outdoor
+        heat threats through an accessible and interactive website.
+      </p>
 
-  <h3>Group Contributions</h3>
+      <p>
+        Both group members contributed to selecting the weather
+        variables, weights, and thresholds used in the index.
+        The index was evaluated using historical GFS forecasts
+        and observations from Philadelphia International Airport.
+      </p>
 
-  <p>
-    <strong>Samantha Hautzinger:</strong>
-    Developed, implemented, and tested the heat-threat index
-    algorithm, verified the scoring range and handling of
-    missing data, and evaluated index performance during
-    high-end and low-end heat events.
-  </p>
+      <h3>Group Contributions</h3>
 
-  <p>
-    <strong>Maddie Bancroft:</strong>
-    Created forecast comparison figures, evaluated forecast
-    accuracy using airport observations, generated the
-    forecast map sequence, and tested the standalone
-    processing script.
-  </p>
-    
-</section>
+      <p>
+        <strong>Samantha Hautzinger:</strong>
+        Developed, implemented, and tested the heat-threat index
+        algorithm, verified the scoring range and handling of
+        missing data, and evaluated index performance during
+        high-end and low-end heat events.
+      </p>
+
+      <p>
+        <strong>Maddie Bancroft:</strong>
+        Created forecast comparison figures, evaluated forecast
+        accuracy using airport observations, generated the
+        forecast map sequence, and tested the standalone
+        processing script.
+      </p>
+    </section>
+
     <section id="methods" aria-labelledby="methods-title">
-  <h2 id="methods-title">Methods and Interpretation</h2>
+      <h2 id="methods-title">Methods and Interpretation</h2>
 
-  <h3>How the Index Works</h3>
+      <h3>How the Index Works</h3>
 
-  <p>
-    Our Extreme Heat Index combines four weather variables
-    from the NOAA Global Forecast System (GFS) to calculate
-    a heat-threat score ranging from 0 to 100.
-    Each variable is scaled according to its thresholds
-    and assigned a weight based on its contribution
-    to outdoor heat stress.
-  </p>
+      <p>
+        Our Extreme Heat Index combines four weather variables
+        from the NOAA Global Forecast System (GFS) to calculate
+        a heat-threat score ranging from 0 to 100.
+        Each variable is scaled according to its thresholds
+        and assigned a weight based on its contribution
+        to outdoor heat stress.
+      </p>
 
-  <ul>
-    <li>
-      <strong>Air Temperature (35%):</strong>
-      The contribution increases between 75°F and 100°F.
-      Higher temperatures increase the potential for heat stress.
-    </li>
+      <ul>
+        <li>
+          <strong>Air Temperature (35%):</strong>
+          The contribution increases between 75°F and 100°F.
+          Higher temperatures increase the potential for heat stress.
+        </li>
 
-    <li>
-      <strong>Dew Point (30%):</strong>
-      The contribution increases between 55°F and 75°F.
-      Higher dew points make it more difficult for the body
-      to cool itself through sweating.
-    </li>
+        <li>
+          <strong>Dew Point (30%):</strong>
+          The contribution increases between 55°F and 75°F.
+          Higher dew points make it more difficult for the body
+          to cool itself through sweating.
+        </li>
 
-    <li>
-      <strong>Solar Radiation (20%):</strong>
-      The contribution increases between 0 and 800 W/m².
-      Greater solar radiation increases outdoor heating.
-    </li>
+        <li>
+          <strong>Solar Radiation (20%):</strong>
+          The contribution increases between 0 and 800 W/m².
+          Greater solar radiation increases outdoor heating.
+        </li>
 
-    <li>
-      <strong>Wind Speed (15%):</strong>
-      The contribution increases as wind speed decreases
-      from 6 m/s to calm conditions. Weaker winds reduce
-      ventilation and cooling.
-    </li>
-  </ul>
+        <li>
+          <strong>Wind Speed (15%):</strong>
+          The contribution increases as wind speed decreases
+          from 6 m/s to calm conditions. Weaker winds reduce
+          ventilation and cooling.
+        </li>
+      </ul>
 
-  <p>
-    Each variable's contribution is limited to its assigned
-    weight. The four contributions are added together
-    to produce the final heat-threat score.
-  </p>
+      <p>
+        Each variable's contribution is limited to its assigned
+        weight. The four contributions are added together
+        to produce the final heat-threat score.
+      </p>
 
-  <h3>Interpreting the Index</h3>
+      <h3>Interpreting the Index</h3>
 
-  <p>
-    A score of 0 represents the lowest potential heat threat
-    according to our algorithm, while a score of 100 represents
-    the highest. Higher scores indicate weather conditions
-    that are more likely to contribute to outdoor heat stress.
-  </p>
+      <p>
+        A score of 0 represents the lowest potential heat threat
+        according to our algorithm, while a score of 100 represents
+        the highest. Higher scores indicate weather conditions
+        that are more likely to contribute to outdoor heat stress.
+      </p>
 
-  <p>
-    Viewers can use the forecast maps to identify areas of
-    elevated heat threat and examine how conditions change
-    throughout each historical forecast period.
-  </p>
+      <p>
+        Viewers can use the forecast maps to identify areas of
+        elevated heat threat and examine how conditions change
+        throughout each historical forecast period.
+      </p>
 
-<p>
-  For additional interpretation, the index is divided
-  into four heat-threat categories:
-</p>
+      <p>
+        For additional interpretation, the index is divided
+        into four heat-threat categories:
+      </p>
 
-<ul>
-  <li>Category 1: 0 to below 20</li>
-  <li>Category 2: 20 to below 40</li>
-  <li>Category 3: 40 to below 70</li>
-  <li>Category 4: 70 to 100</li>
-</ul>
+      <ul>
+        <li>Category 1: 0 to below 20</li>
+        <li>Category 2: 20 to below 40</li>
+        <li>Category 3: 40 to below 70</li>
+        <li>Category 4: 70 to 100</li>
+      </ul>
 
-<p>
-  These categories are specific to our educational
-  index and do not represent official National
-  Weather Service heat advisory thresholds.
-</p>
-        
-<h3>Example Forecast Comparison</h3>
+      <p>
+        These categories are specific to our educational
+        index and do not represent official National
+        Weather Service heat advisory thresholds.
+      </p>
 
-<p>
-  In our primary June 24, 2025, heat case, forecast
-  hour F018 (2 PM EDT) shows elevated heat-threat
-  scores across the Mid-Atlantic. These higher scores
-  correspond to high temperatures, elevated dew points,
-  relatively light winds, and strong solar radiation.
-</p>
+      <h3>Example Forecast Comparison</h3>
 
-<p>
-  By forecast hour F024 (8 PM EDT), heat-threat scores
-  decrease substantially as temperatures and average
-  solar radiation decrease. This comparison demonstrates
-  how the index captures changes in potential outdoor
-  heat stress throughout the day.
-</p>
-        
-  <h3>Evaluation and Validation</h3>
+      <p>
+        In our primary June 24, 2025, heat case, forecast
+        hour F018 (2 PM EDT) shows elevated heat-threat
+        scores across the Mid-Atlantic. These higher scores
+        correspond to high temperatures, elevated dew points,
+        relatively light winds, and strong solar radiation.
+      </p>
 
-  <p>
-  We evaluated our index by comparing GFS forecast
-  temperatures and dew points with observations from
-  Philadelphia International Airport during our high-end
-  and low-end heat cases. We substituted the observed
-  temperature and dew point values while retaining the
-  forecast wind speed and solar radiation.
-</p>
+      <p>
+        By forecast hour F024 (8 PM EDT), heat-threat scores
+        decrease substantially as temperatures and average
+        solar radiation decrease. This comparison demonstrates
+        how the index captures changes in potential outdoor
+        heat stress throughout the day.
+      </p>
 
-<p>
-  For the July 29 high-end case, substituting observed
-  temperatures and dew points increased the index score
-  from 72.4 to 80.8. For the August 1 low-end case,
-  the score increased from 14.0 to 14.6.
-  The high-end case continued to produce substantially
-  higher scores than the low-end case, supporting our
-  decision to retain the original formula.
-</p>
+      <h3>Evaluation and Validation</h3>
 
-  <h3>Limitations</h3>
+      <p>
+        We evaluated our index by comparing GFS forecast
+        temperatures and dew points with observations from
+        Philadelphia International Airport during our high-end
+        and low-end heat cases. We substituted the observed
+        temperature and dew point values while retaining the
+        forecast wind speed and solar radiation.
+      </p>
 
-  <p>
-    Our index relies on forecast model data, which may differ
-    from actual observed conditions. It does not account for
-    localized differences between shaded areas and areas
-    in direct sunlight or individual sensitivity to heat.
-    Our evaluation was limited to a small number of cases
-    and did not directly verify heat-related health impacts.
-  </p>
+      <p>
+        For the July 29 high-end case, substituting observed
+        temperatures and dew points increased the index score
+        from 72.4 to 80.8. For the August 1 low-end case,
+        the score increased from 14.0 to 14.6.
+        The high-end case continued to produce substantially
+        higher scores than the low-end case, supporting our
+        decision to retain the original formula.
+      </p>
 
-  <p>
-    The index is intended as an educational tool for
-    identifying and comparing potential outdoor heat threats.
-    It should not be interpreted as a direct measure of
-    individual health risk or used as a replacement for
-    official National Weather Service forecasts and advisories.
-  </p>
-</section>
-      
+      <h3>Limitations</h3>
+
+      <p>
+        Our index relies on forecast model data, which may differ
+        from actual observed conditions. It does not account for
+        localized differences between shaded areas and areas
+        in direct sunlight or individual sensitivity to heat.
+        Our evaluation was limited to a small number of cases
+        and did not directly verify heat-related health impacts.
+      </p>
+
+      <p>
+        The index is intended as an educational tool for
+        identifying and comparing potential outdoor heat threats.
+        It should not be interpreted as a direct measure of
+        individual health risk or used as a replacement for
+        official National Weather Service forecasts and advisories.
+      </p>
+    </section>
+
   </main>
-  <footer>Classroom starter. Not an operational weather product.</footer>
+
+  <footer>
+    METEO 473 · Group 7 · Extreme Heat Index |
+    Educational project. Not an operational weather product.
+  </footer>
 </body>
 </html>
-
